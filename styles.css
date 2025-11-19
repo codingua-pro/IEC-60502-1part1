@@ -1,0 +1,216 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #16404D;
+}
+
+h1 {
+    text-align: center;
+    color: #A6CDC6;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.input-section, .output-section {
+    width: 45%;
+    background: #A6CDC6;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+select, button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+pre {
+    white-space: pre-wrap;
+    font-family: monospace;
+    font-size: 14px;
+}
+
+
+
+
+
+
+/* Styling for the BOM Section */
+.bom-section {
+    margin-top: 20px;
+    background-color: #A6CDC6;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Table Styling */
+#bomTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Table Header Styling */
+#bomTable thead th {
+    background-color: #007bff;
+    color: white;
+    text-align: left;
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Table Body Styling */
+#bomTable tbody tr {
+    border: 1px solid #ddd;
+    transition: background-color 0.2s ease-in-out;
+}
+
+#bomTable tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#bomTable tbody tr:hover {
+    background-color: #e6f7ff;
+}
+
+/* Table Cell Styling */
+#bomTable th,
+#bomTable td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+/* Highlight Table Headers */
+#bomTable th {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Table Borders */
+#bomTable td {
+    border: 1px solid #ddd;
+}
+
+/* Additional Styling for Responsiveness */
+@media (max-width: 768px) {
+    #bomTable {
+        font-size: 12px;
+    }
+
+    #bomTable th,
+    #bomTable td {
+        padding: 8px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Flex container for Main and Reduced Cores */
+.core-selection {
+    display: flex;
+    gap: 20px; /* Space between columns */
+}
+
+.core-selection .main-cores,
+.core-selection .reduced-cores {
+    flex: 1; /* Equal width for both sections */
+    min-width: 200px; /* Prevent sections from shrinking too small */
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+
+
+
+
+/***************************************** output *****************************************************/
+
+
+.output-container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.section {
+    margin-bottom: 20px;
+}
+.section h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #333;
+    border-bottom: 2px solid #4CAF50;
+    display: inline-block;
+    padding-bottom: 4px;
+}
+.key-value {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+}
+.key-value span {
+    font-size: 14px;
+}
+.key-value span.key {
+    font-weight: bold;
+    color: #555;
+}
+.key-value span.value {
+    color: #333;
+}

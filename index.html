@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOM</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ <header style="text-align: center; margin-bottom: 20px;">
+<!--<img src="taqa logo.png" alt="Tool Logo" style="height: 100px; margin-bottom: 10px;border-radius:20px">-->
+    <h1>IEC-Compliant Cable Layer Calculator</h1>
+</header>
+
+    <div class="container">
+        <div class="input-section">
+            <h2>Input Parameters</h2>
+            <form id="cableForm">
+
+<!-- Conductor Material -->
+<label for="conductorMaterial">Conductor Material:</label>
+<select id="conductorMaterial" required>
+    <option value="copper">Copper</option>
+    <option value="aluminum">Aluminum</option>
+</select>
+
+<!-- Conductor Shape -->
+<label for="coreShape">Conductor Shape:</label>
+<select id="coreShape" required>
+    <option value="round">Round</option>
+    <option value="RMC">Round Compacted</option>
+    <option value="sector90">Sector 90</option>
+    <option value="sector120">Sector 120</option>
+    <option value="sector180">Sector 180</option>
+    <option value="flex">Flex</option>
+
+</select>
+
+
+
+<!-- Flex Container for Main and Reduced Cores -->
+<div class="core-selection">
+    <!-- Main Cores -->
+    <div class="main-cores">
+        <label for="numCores">Number of Main Cores:</label>
+        <select id="numCores" required>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+
+        <label for="csa">CSA (Main Cores) (mm²):</label>
+        <select id="csa" required>
+            <!-- Dynamically populated -->
+        </select>
+    </div>
+
+    <!-- Reduced Cores -->
+    <div class="reduced-cores">
+        <label for="numReducedCores">Number of Reduced Cores:</label>
+        <select id="numReducedCores" required>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+        </select>
+
+        <label for="reducedCoreCSA">CSA (Reduced Cores) (mm²):</label>
+        <select id="reducedCoreCSA" disabled>
+            <!-- Dynamically populated -->
+        </select>
+    </div>
+</div>
+<label for="micaTape">Apply Mica Tape?</label>
+<select id="micaTape">
+    <option value="no">No</option>
+    <option value="yes">Yes</option>
+</select>
+
+                <!-- Insulation, Armour, and Sheath Details -->
+                <label for="insulationMaterial">Insulation Material:</label>
+                <select id="insulationMaterial" required>
+                    <option value="PVC">PVC</option>
+                    <option value="XLPE">XLPE</option>
+                </select>
+
+                <label for="armourType">Armour Type:</label>
+                <select id="armourType" required>
+                    <option value="none">None</option>
+                    <option value="steelWire">Steel Wire</option>
+                    <option value="steelTape">Steel Tape</option>
+                </select>
+
+                <label for="outerSheathMaterial">Outer Sheath Material:</label>
+                <select id="outerSheathMaterial" required>
+                    <option value="PVC">PVC</option>
+                    <option value="PE">PE</option>
+                </select>
+
+                <label for="voltage">Rated Voltage (kV):</label>
+                <select id="voltage" required>
+                    <option value="0.6/1">0.6/1 kV</option>
+                    <option value="1.8/3">1.8/3 kV</option>
+                </select>
+
+                <label for="leadSheath">Lead Sheath Applied?</label>
+                <select id="leadSheath" required>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+
+                <button type="button" id="calculate">Calculate</button>
+            </form>
+        </div>
+
+
+
+<div class="output-section">
+    <h2>Output Results</h2>
+    <pre id="output"></pre>
+    <button id="export" style="margin-top: 10px;">Export Output</button>
+</div>
+
+<div class="bom-section">
+    <h2>Bill of Materials (BOM)</h2>
+    <table id="bomTable" border="1" style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr>
+                <th>Layer</th>
+                <th>Material</th>
+                <th>Weight (kg/km)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- BOM data will be dynamically inserted here -->
+        </tbody>
+    </table>
+    <button id="exportExcel" style="margin-top: 10px;">Export BOM to Excel</button>
+
+</div>
+
+
+
+<div class="output-container" id="outputContainer">
+    <!-- Content will be injected here -->
+</div>
+
+
+
+
+    </div>
+    <script src="script2.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+</body>
+</html>
